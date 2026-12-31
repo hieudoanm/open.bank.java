@@ -12,7 +12,8 @@ const DOCS_DIR =
 const REPO_BLOB = 'https://github.com/hieudoanm/open.bank.java/blob/master';
 // Must match basePath in next.config.ts. Raw generated HTML links do not
 // receive Next.js basePath handling automatically.
-const BASE_PATH = process.env.NODE_ENV === 'production' ? '/open.bank.java' : '';
+const BASE_PATH =
+  process.env.NODE_ENV === 'production' ? '/open.bank.java' : '';
 
 export interface DocHeading {
   id: string;
@@ -79,7 +80,9 @@ const resolveHref = (href: string, fromSlug: string): string => {
     return `${REPO_BLOB}/${repoPath}${suffix}`;
   }
 
-  const resolved = stack.map(cleanPathSegment).filter(Boolean).join('/');
+  const segments = stack.map(cleanPathSegment).filter(Boolean);
+  if (segments.at(-1) === 'README') segments.pop();
+  const resolved = segments.join('/');
   const prefix = resolved
     ? `${BASE_PATH}/docs/${resolved}/`
     : `${BASE_PATH}/docs/`;
@@ -91,10 +94,23 @@ const rewriteLinks = (html: string, fromSlug: string): string =>
     return `href="${resolveHref(href, fromSlug)}"`;
   });
 
+const ENTITIES: Record<string, string> = {
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+  '&nbsp;': ' ',
+};
+
 const slugify = (text: string): string =>
   text
-    .toLowerCase()
     .replace(/<[^>]+>/g, '')
+    .replace(
+      /&(?:amp|lt|gt|quot|#39|nbsp);/g,
+      (entity) => ENTITIES[entity] ?? entity
+    )
+    .toLowerCase()
     .replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .trim()
     .replace(/[\s_]+/g, '-');
@@ -111,15 +127,6 @@ const addHeadingIds = (html: string): string => {
       return `<h${level} id="${id}">${inner}</h${level}>`;
     }
   );
-};
-
-const ENTITIES: Record<string, string> = {
-  '&amp;': '&',
-  '&lt;': '<',
-  '&gt;': '>',
-  '&quot;': '"',
-  '&#39;': "'",
-  '&nbsp;': ' ',
 };
 
 const toPlainText = (html: string): string =>

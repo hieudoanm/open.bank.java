@@ -50,7 +50,7 @@ jobs:
           install: 'java'
       - name: Format, build, and test
         run: |
-          ./gradlew spotlessCheck build test
+          ./gradlew verify
   frontend:
     runs-on: ubuntu-latest
     steps:
