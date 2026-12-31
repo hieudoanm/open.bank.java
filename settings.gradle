@@ -1,0 +1,8 @@
+rootProject.name = 'open-bank-java'
+
+include ':packages:server:common'
+include ':packages:server:api-gateway'
+include ':packages:server:auth'
+include ':packages:server:accounts'
+include ':packages:server:transfer'
+include ':packages:server:transactions'

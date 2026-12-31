@@ -1,0 +1,1 @@
+ALTER TABLE transfers ALTER COLUMN payload_hash TYPE VARCHAR(64);

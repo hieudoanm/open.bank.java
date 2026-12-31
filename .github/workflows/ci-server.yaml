@@ -1,0 +1,71 @@
+name: CI / Server
+
+permissions:
+  contents: read
+
+on:
+  push:
+    paths:
+      - '.github/workflows/ci-server.yaml'
+      - '.ovm.toml'
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+      - packages/server/**
+      - packages/apps/**
+      - build.gradle
+      - settings.gradle
+    branches:
+      - master
+  pull_request:
+    paths:
+      - '.github/workflows/ci-server.yaml'
+      - '.ovm.toml'
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+      - packages/server/**
+      - packages/apps/**
+      - build.gradle
+      - settings.gradle
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group:
+    ci-server-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up Java via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'java'
+      - name: Format, build, and test
+        run: |
+          ./gradlew spotlessCheck build test
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'node'
+      - name: Build and test
+        run: |
+          cd packages/apps/cross/tauri
+          pnpm install --no-frozen-lockfile
+          pnpm typecheck
+          pnpm lint
+          pnpm format:check
+          pnpm test
+          pnpm build

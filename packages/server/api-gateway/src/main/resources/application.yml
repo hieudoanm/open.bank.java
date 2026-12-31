@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: api-gateway
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+openbank:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  security:
+    jwt-secret: ${JWT_SECRET:dev-only-openbank-java-secret-change-me-32bytes}
+    internal-token: ${INTERNAL_SERVICE_TOKEN:dev-only-openbank-internal-token}
+  services:
+    auth-url: ${AUTH_SERVICE_URL:http://localhost:8081}
+    account-url: ${ACCOUNT_SERVICE_URL:http://localhost:8082}
+    transfer-url: ${TRANSFER_SERVICE_URL:http://localhost:8083}
+    transaction-url: ${TRANSACTION_SERVICE_URL:http://localhost:8084}

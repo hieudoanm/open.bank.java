@@ -1,0 +1,18 @@
+plugins {
+    id 'base'
+}
+
+subprojects {
+    repositories {
+        mavenCentral()
+    }
+}
+
+tasks.register('verify') {
+    description = 'Builds all backend microservices.'
+    dependsOn ':packages:server:api-gateway:build'
+    dependsOn ':packages:server:auth:build'
+    dependsOn ':packages:server:accounts:build'
+    dependsOn ':packages:server:transfer:build'
+    dependsOn ':packages:server:transactions:build'
+}

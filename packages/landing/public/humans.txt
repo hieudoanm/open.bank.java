@@ -1,0 +1,9 @@
+/* TEAM */
+Project: Open Bank — Instant transfers, no waiting
+Site: https://hieudoanm.github.io/open.bank.java/
+Source: https://github.com/hieudoanm/open.bank.java
+
+/* SITE */
+Last update: 2026/11/08
+Language: English
+Doctype: HTML5
