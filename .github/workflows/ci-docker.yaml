@@ -1,0 +1,252 @@
+name: CI / Docker
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - '.github/workflows/ci-docker.yaml'
+      - 'docker-compose.yaml'
+      - 'infrastructure/postgres/**'
+      - 'packages/server/**'
+      - 'packages/apps/cross/tauri/**'
+  pull_request:
+    paths:
+      - '.github/workflows/ci-docker.yaml'
+      - 'docker-compose.yaml'
+      - 'infrastructure/postgres/**'
+      - 'packages/server/**'
+      - 'packages/apps/cross/tauri/**'
+  workflow_dispatch:
+
+concurrency:
+  group:
+    ci-docker-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server-end-to-end:
+    name: Docker Compose - Server E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Build and start the full stack
+        run: docker compose up -d --build
+
+      - name: Run server end-to-end tests
+        env:
+          GATEWAY_URL: http://localhost:8080
+          FRONTEND_URL: http://localhost:3000
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+          import uuid
+
+          GATEWAY = os.environ.get('GATEWAY_URL', 'http://localhost:8080').rstrip('/')
+          FRONTEND = os.environ.get('FRONTEND_URL', 'http://localhost:3000').rstrip('/')
+          OPENING_BALANCE_CENTS = 100_000
+          TRANSFER_CENTS = 1_500
+          PASSWORD = 'Smoke-Passw0rd!'
+
+
+          def call(method, url, body=None, token=None, headers=None, timeout=10):
+              payload = None if body is None else json.dumps(body).encode('utf-8')
+              request_headers = dict(headers or {})
+              if body is not None:
+                  request_headers['Content-Type'] = 'application/json'
+              if token:
+                  request_headers['Authorization'] = f'Bearer {token}'
+              req = urllib.request.Request(url, data=payload, headers=request_headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as response:
+                      raw = response.read()
+                      status = response.status
+              except urllib.error.HTTPError as error:
+                  raw = error.read()
+                  status = error.code
+              parsed = None
+              if raw:
+                  try:
+                      parsed = json.loads(raw)
+                  except json.JSONDecodeError:
+                      parsed = {'raw': raw.decode('utf-8', errors='replace')}
+              return status, parsed
+
+
+          def api(method, path, body=None, token=None, headers=None):
+              return call(method, GATEWAY + path, body=body, token=token, headers=headers)
+
+
+          def wait_for(description, probe, timeout=240, interval=2):
+              deadline = time.monotonic() + timeout
+              last = 'no result'
+              while time.monotonic() < deadline:
+                  try:
+                      result = probe()
+                      if result:
+                          print(f'ok: {description}')
+                          return result
+                      last = 'probe returned no result'
+                  except Exception as error:  # deliberately collect boot-time failures
+                      last = repr(error)
+                  time.sleep(interval)
+              raise AssertionError(f'timed out waiting for {description}: {last}')
+
+
+          def expect_status(label, got, expected):
+              if got not in expected:
+                  raise AssertionError(f'{label}: HTTP {got}, expected one of {sorted(expected)}')
+
+
+          print('waiting for service health and readiness endpoints')
+          for port in (8080, 8081, 8082, 8083, 8084):
+              for endpoint in ('healthz', 'readyz'):
+                  def healthy(port=port, endpoint=endpoint):
+                      status, _ = call('GET', f'http://localhost:{port}/{endpoint}', timeout=5)
+                      return status == 200
+
+                  wait_for(f'{endpoint} endpoint on port {port}', healthy, timeout=300)
+
+          wait_for(
+              'frontend container',
+              lambda: call('GET', FRONTEND + '/', timeout=5)[0] == 200,
+              timeout=180,
+          )
+
+          def register(role):
+              email = f'{role}-{uuid.uuid4().hex}@example.com'
+              status, body = api('POST', '/api/v1/register', {'email': email, 'password': PASSWORD})
+              expect_status(f'register {role}', status, {201})
+              assert body and body.get('accountId') and body.get('accessToken') and body.get('refreshToken'), body
+              return {'email': email, **body}
+
+          print('registering sender and recipient')
+          recipient = register('recipient')
+          sender = register('sender')
+
+          for label, user in (('recipient', recipient), ('sender', sender)):
+              status, login = api('POST', '/api/v1/login', {'email': user['email'], 'password': PASSWORD})
+              expect_status(f'{label} login', status, {200})
+              assert login.get('accountId') == user['accountId'], login
+              status, refreshed = api('POST', '/api/v1/refresh', {'refreshToken': login['refreshToken']})
+              expect_status(f'{label} refresh', status, {200})
+              assert refreshed.get('accessToken') and refreshed.get('refreshToken'), refreshed
+              user.update(refreshed)
+
+          def balance(user):
+              return api('GET', f"/api/v1/accounts/{user['accountId']}/balance", token=user['accessToken'])
+
+          def opening_balance(user):
+              status, body = balance(user)
+              if status == 200 and body and body.get('balanceCents') == OPENING_BALANCE_CENTS:
+                  return body
+              return None
+
+          print('waiting for asynchronous account provisioning')
+          wait_for('recipient opening balance', lambda: opening_balance(recipient))
+          wait_for('sender opening balance', lambda: opening_balance(sender))
+
+          idempotency_key = 'smoke-' + uuid.uuid4().hex
+          transfer_body = {
+              'destinationAccountId': recipient['accountId'],
+              'amountCents': TRANSFER_CENTS,
+          }
+          status, transfer = api(
+              'POST',
+              '/api/v1/transfers',
+              transfer_body,
+              token=sender['accessToken'],
+              headers={'Idempotency-Key': idempotency_key},
+          )
+          expect_status('initiate transfer', status, {202})
+          assert transfer and transfer.get('transferId'), transfer
+          transfer_id = transfer['transferId']
+
+          def terminal_transfer():
+              status, body = api('GET', f'/api/v1/transfers/{transfer_id}', token=sender['accessToken'])
+              if status == 200 and body and body.get('status') in {'completed', 'failed', 'reversed'}:
+                  return body
+              return None
+
+          print('waiting for the transfer saga')
+          completed = wait_for('transfer completion', terminal_transfer, timeout=300)
+          if completed.get('status') != 'completed':
+              raise AssertionError(f"transfer did not complete: {completed}")
+
+          status, replay = api(
+              'POST',
+              '/api/v1/transfers',
+              transfer_body,
+              token=sender['accessToken'],
+              headers={'Idempotency-Key': idempotency_key},
+          )
+          expect_status('idempotent replay', status, {202})
+          assert replay.get('transferId') == transfer_id, {'original': transfer, 'replay': replay}
+
+          def settled_balance(user, expected):
+              def probe():
+                  status, body = balance(user)
+                  return status == 200 and body and body.get('balanceCents') == expected
+
+              return probe
+
+          print('verifying settled balances')
+          wait_for('sender debited balance', settled_balance(sender, OPENING_BALANCE_CENTS - TRANSFER_CENTS))
+          wait_for('recipient credited balance', settled_balance(recipient, OPENING_BALANCE_CENTS + TRANSFER_CENTS))
+
+          status, forbidden = balance({**sender, 'accountId': recipient['accountId']})
+          if status not in {403, 404}:
+              raise AssertionError(f'cross-account balance read should be denied, got HTTP {status}: {forbidden}')
+
+          status, unauthenticated = api('GET', f"/api/v1/accounts/{sender['accountId']}/balance")
+          if status not in {401, 403}:
+              raise AssertionError(f'unauthenticated balance read should be denied, got HTTP {status}: {unauthenticated}')
+
+          def transactions(user):
+              status, body = api(
+                  'GET',
+                  f"/api/v1/accounts/{user['accountId']}/transactions?limit=20",
+                  token=user['accessToken'],
+              )
+              if status == 200 and body and body.get('transactions'):
+                  return body['transactions']
+              return None
+
+          print('verifying transaction projections')
+          sender_entries = wait_for('sender transaction projection', lambda: transactions(sender))
+          recipient_entries = wait_for('recipient transaction projection', lambda: transactions(recipient))
+          assert any(
+              entry.get('type') == 'debit' and entry.get('amountCents') == TRANSFER_CENTS
+              for entry in sender_entries
+          ), sender_entries
+          assert any(
+              entry.get('type') == 'credit' and entry.get('amountCents') == TRANSFER_CENTS
+              for entry in recipient_entries
+          ), recipient_entries
+
+          status, _ = api('POST', '/api/v1/logout', {'refreshToken': sender['refreshToken']})
+          expect_status('logout', status, {204})
+
+          print('server end-to-end test passed')
+          PY
+
+      - name: Print service status on failure
+        if: failure()
+        run: |
+          docker compose ps
+          docker compose logs --no-color --tail=300
+
+      - name: Tear down the stack
+        if: always()
+        run: docker compose down -v --remove-orphans
