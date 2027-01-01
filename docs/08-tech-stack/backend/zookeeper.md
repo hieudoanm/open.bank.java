@@ -1,6 +1,6 @@
 # ZooKeeper — not used
 
-ZooKeeper is **not used** by the current `@open.bank.java/workspace` implementation.
+ZooKeeper is **not used** by the current `open.bank.java` implementation.
 
 The local and Kubernetes demo Kafka deployments run Apache Kafka in KRaft mode.
 Broker metadata is stored by the Kafka controller itself, so there is no

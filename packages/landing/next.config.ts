@@ -12,9 +12,9 @@ const nextConfig: NextConfig = {
   },
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under /@open.bank.java/workspace/
-  basePath: NODE_ENV === 'production' ? '/@open.bank.java/workspace' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/@open.bank.java/workspace' : '',
+  // GitHub Pages project site lives under /open.bank.java/
+  basePath: NODE_ENV === 'production' ? '/open.bank.java' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/open.bank.java' : '',
   images: { unoptimized: true },
 };
 

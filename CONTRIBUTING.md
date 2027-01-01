@@ -1,6 +1,6 @@
-# Contributing to @open.bank.java/workspace
+# Contributing to open.bank.java
 
-Thanks for contributing to @open.bank.java/workspace, an event-driven banking microservices
+Thanks for contributing to open.bank.java, an event-driven banking microservices
 demonstration: Java services plus a React frontend, with normative specs in
 `docs/`.
 
@@ -19,8 +19,8 @@ See [AGENTS.md](AGENTS.md) for contributor conventions.
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/@open.bank.java/workspace.git
-cd @open.bank.java/workspace
+git clone https://github.com/hieudoanm/open.bank.java.git
+cd open.bank.java
 docker compose up
 ```
 

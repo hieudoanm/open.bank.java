@@ -41,7 +41,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url)); // packages/landing/
 const OUT_DIR = join(ROOT, 'out');
 const SHOTS_DIR = join(ROOT, 'screenshots');
 const LIGHT_THEME = 'open-bank-light';
-const BASE_PATH = '/@open.bank.java/workspace';
+const BASE_PATH = '/open.bank.java';
 
 const PAGES = [{ path: '/', name: 'home' }];
 

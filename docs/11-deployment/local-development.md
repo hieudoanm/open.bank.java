@@ -13,7 +13,7 @@ Gradle distribution. Docker builds do not require a host JDK.
 ## Repository structure
 
 ```text
-@open.bank.java/workspace/
+open.bank.java/
 ├── packages/
 │   ├── server/
 │   │   ├── common/

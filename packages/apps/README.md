@@ -1,4 +1,4 @@
-# packages/apps — @open.bank.java/workspace applications
+# packages/apps — open.bank.java applications
 
 Client applications for the full-stack banking demo — Java/Spring Boot
 microservices, PostgreSQL, Kafka transfer processing.

@@ -1,8 +1,8 @@
-# @@open.bank.java/workspace/landing
+# @open.bank.java/landing
 
-Landing page for [Open Bank](https://github.com/hieudoanm/@open.bank.java/workspace) — "Instant
+Landing page for [Open Bank](https://github.com/hieudoanm/open.bank.java) — "Instant
 transfers, no waiting". Next.js 16 static export + Tailwind CSS v4 + DaisyUI,
-deployed to GitHub Pages at <https://hieudoanm.github.io/@open.bank.java/workspace/>
+deployed to GitHub Pages at <https://hieudoanm.github.io/open.bank.java/>
 (`basePath: /open.bank` in production).
 
 ## Commands

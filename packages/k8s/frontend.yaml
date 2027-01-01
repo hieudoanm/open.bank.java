@@ -16,7 +16,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: frontend
-          image: ghcr.io/hieudoanm/@open.bank.java/workspace/frontend:IMAGE_TAG
+          image: ghcr.io/hieudoanm/open.bank.java/frontend:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 80 }]
           resources:

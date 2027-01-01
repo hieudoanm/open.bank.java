@@ -9,10 +9,10 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('open-bank
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/@open.bank.java/workspace';
+const GITHUB = 'https://github.com/hieudoanm/open.bank.java';
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/@open.bank.java/workspace/logo.svg'
+    ? '/open.bank.java/logo.svg'
     : '/logo-light.svg';
 const NAV_LINKS = [
   { label: 'Features', href: '/#features' },
@@ -24,10 +24,10 @@ const NAV_LINKS = [
 const DESCRIPTION =
   'Open Bank is an event-driven banking platform demo: register in minutes, check your balance in real time, and send money instantly with bank-grade security.';
 
-const BASE = process.env.NODE_ENV === 'production' ? '/@open.bank.java/workspace' : '';
+const BASE = process.env.NODE_ENV === 'production' ? '/open.bank.java' : '';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/@open.bank.java/workspace/'),
+  metadataBase: new URL('https://hieudoanm.github.io/open.bank.java/'),
   title: {
     default: 'Open Bank — Instant transfers, no waiting',
     template: '%s — open.bank',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     'event-driven',
   ],
   authors: [
-    { name: 'hieudoan', url: 'https://github.com/hieudoanm/@open.bank.java/workspace' },
+    { name: 'hieudoan', url: 'https://github.com/hieudoanm/open.bank.java' },
   ],
   category: 'finance',
   icons: {
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     type: 'website',
     title: 'Open Bank — Instant transfers, no waiting',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/@open.bank.java/workspace/',
+    url: 'https://hieudoanm.github.io/open.bank.java/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -72,7 +72,7 @@ const JSON_LD = {
     {
       '@type': 'WebSite',
       name: 'Open Bank',
-      url: 'https://hieudoanm.github.io/@open.bank.java/workspace/',
+      url: 'https://hieudoanm.github.io/open.bank.java/',
       description: DESCRIPTION,
     },
     {
@@ -81,7 +81,7 @@ const JSON_LD = {
       applicationCategory: 'FinanceApplication',
       description:
         'Event-driven banking platform demo — instant transfers, real-time balances, bank-grade security.',
-      url: 'https://hieudoanm.github.io/@open.bank.java/workspace/',
+      url: 'https://hieudoanm.github.io/open.bank.java/',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],

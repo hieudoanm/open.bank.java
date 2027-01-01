@@ -11,9 +11,9 @@ topology, and Kubernetes/Terraform for cloud deployment.
 
 ## Pages
 
-- [Landing page](https://hieudoanm.github.io/@open.bank.java/workspace/)
+- [Landing page](https://hieudoanm.github.io/open.bank.java/)
 
 ## Source
 
-- Repository: https://github.com/hieudoanm/@open.bank.java/workspace
+- Repository: https://github.com/hieudoanm/open.bank.java
 - Documentation: `docs/` in the repository (normative product and architecture docs)

@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/@open.bank.java/workspace';
+const GITHUB = 'https://github.com/hieudoanm/open.bank.java';
 const APP = 'https://app.open.bank';
 
-const BASE = process.env.NODE_ENV === 'production' ? '/@open.bank.java/workspace' : '';
+const BASE = process.env.NODE_ENV === 'production' ? '/open.bank.java' : '';
 
 type TokKind =
   | 'prompt'
@@ -152,7 +152,7 @@ const INSTALL_LINES: Tok[][] = [
   [
     { t: '$ ', c: 'prompt' },
     { t: 'git', c: 'cmd' },
-    { t: ' clone https://github.com/hieudoanm/@open.bank.java/workspace', c: 'dim' },
+    { t: ' clone https://github.com/hieudoanm/open.bank.java', c: 'dim' },
   ],
   [
     { t: '$ ', c: 'prompt' },

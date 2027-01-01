@@ -1,4 +1,4 @@
-# AGENTS.md — @open.bank.java/workspace
+# AGENTS.md — open.bank.java
 
 Open Bank (Java) is a full-stack banking portfolio demo using synthetic data.
 The implementation is an event-driven Java/Spring Boot microservices system with
@@ -14,7 +14,7 @@ microservice. Do not reintroduce Cassandra without an explicit user request.
 ## Structure
 
 ```text
-@open.bank.java/workspace/
+open.bank.java/
 ├── packages/
 │   ├── server/
 │   │   ├── common/          # Shared JWT/security/error/event contracts
