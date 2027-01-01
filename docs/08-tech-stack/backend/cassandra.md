@@ -1,6 +1,6 @@
 # Cassandra — superseded design note
 
-Cassandra is **not used** by the current `open.bank.java` implementation.
+Cassandra is **not used** by the current `@open.bank.java/workspace` implementation.
 
 This document originally belonged to an inherited Cassandra-oriented design
 workspace. The user-directed implementation decision for this repository is

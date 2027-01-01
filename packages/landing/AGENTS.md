@@ -4,7 +4,7 @@
 
 Landing page for Open Bank. Next.js 16 (App Router) static-export site +
 Tailwind CSS v4 + DaisyUI 5, deployed to GitHub Pages at
-`https://hieudoanm.github.io/open.bank.java/` (project site —
+`https://hieudoanm.github.io/@open.bank.java/workspace/` (project site —
 `basePath: "/open.bank"`, `assetPrefix` likewise in production).
 
 ## Commands
@@ -43,7 +43,7 @@ pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; no server features, no API routes, no `next/image`
   optimization (screenshots are plain `<img>`).
-- `basePath`/`assetPrefix` are `/open.bank.java` in production only (`''` in dev —
+- `basePath`/`assetPrefix` are `/@open.bank.java/workspace` in production only (`''` in dev —
   see `next.config.ts`); `next/link` and metadata get it automatically, raw
   asset URLs must include it (see `BASE` in `page.tsx`, `LOGO` in `layout.tsx`).
 - Themes are `open-bank-light` and `open-bank-dark` (dark default);
@@ -66,10 +66,10 @@ pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
 ## Validation
 
 ```bash
-pnpm --filter @open.bank.java/landing typecheck
-pnpm --filter @open.bank.java/landing lint
-pnpm --filter @open.bank.java/landing test
-pnpm --filter @open.bank.java/landing build   # inspect out/ for /open.bank.java/ paths
+pnpm --filter @@open.bank.java/workspace/landing typecheck
+pnpm --filter @@open.bank.java/workspace/landing lint
+pnpm --filter @@open.bank.java/workspace/landing test
+pnpm --filter @@open.bank.java/workspace/landing build   # inspect out/ for /@open.bank.java/workspace/ paths
 ```
 
 Keep test coverage at or above 80% for new and changed code.

@@ -16,7 +16,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: api-gateway
-          image: ghcr.io/hieudoanm/open.bank.java/api-gateway:IMAGE_TAG
+          image: ghcr.io/hieudoanm/@open.bank.java/workspace/api-gateway:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8080 }]
           env:
@@ -81,7 +81,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: auth-service
-          image: ghcr.io/hieudoanm/open.bank.java/auth-service:IMAGE_TAG
+          image: ghcr.io/hieudoanm/@open.bank.java/workspace/auth-service:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8081 }]
           env:
@@ -155,7 +155,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: account-service
-          image: ghcr.io/hieudoanm/open.bank.java/account-service:IMAGE_TAG
+          image: ghcr.io/hieudoanm/@open.bank.java/workspace/account-service:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8082 }]
           env:
@@ -233,7 +233,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: transfer-service
-          image: ghcr.io/hieudoanm/open.bank.java/transfer-service:IMAGE_TAG
+          image: ghcr.io/hieudoanm/@open.bank.java/workspace/transfer-service:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8083 }]
           env:
@@ -309,7 +309,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: transaction-service
-          image: ghcr.io/hieudoanm/open.bank.java/transaction-service:IMAGE_TAG
+          image: ghcr.io/hieudoanm/@open.bank.java/workspace/transaction-service:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8084 }]
           env:

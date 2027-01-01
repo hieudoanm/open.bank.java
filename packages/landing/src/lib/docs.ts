@@ -9,11 +9,11 @@ const DOC_CANDIDATES = [
 const DOCS_DIR =
   DOC_CANDIDATES.find((candidate) => existsSync(candidate)) ??
   DOC_CANDIDATES[0];
-const REPO_BLOB = 'https://github.com/hieudoanm/open.bank.java/blob/master';
+const REPO_BLOB = 'https://github.com/hieudoanm/@open.bank.java/workspace/blob/master';
 // Must match basePath in next.config.ts. Raw generated HTML links do not
 // receive Next.js basePath handling automatically.
 const BASE_PATH =
-  process.env.NODE_ENV === 'production' ? '/open.bank.java' : '';
+  process.env.NODE_ENV === 'production' ? '/@open.bank.java/workspace' : '';
 
 export interface DocHeading {
   id: string;

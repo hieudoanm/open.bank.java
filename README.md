@@ -1,4 +1,4 @@
-# open.bank.java
+# @open.bank.java/workspace
 
 Open Bank (Java) is a full-stack banking portfolio demo with synthetic data and
 no real money movement. It implements registration, authentication, balance

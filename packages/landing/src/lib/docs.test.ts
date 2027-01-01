@@ -79,7 +79,7 @@ Intro text.
     expect(home.html).toContain('id="alpha-1"');
     expect(home.html).toContain('href="/docs/first/#details"');
     expect(home.html).toContain(
-      'href="https://github.com/hieudoanm/open.bank.java/blob/master/SECURITY.md"'
+      'href="https://github.com/hieudoanm/@open.bank.java/workspace/blob/master/SECURITY.md"'
     );
     expect(home.toc).toEqual([
       { level: 2, id: 'alpha', text: 'Alpha!' },
@@ -114,7 +114,7 @@ Intro text.
 
     const docs = await loadDocsModule(root, 'production');
     expect(docs.getDocPages()[0].html).toContain(
-      'href="/open.bank.java/docs/first/"'
+      'href="/@open.bank.java/workspace/docs/first/"'
     );
   });
 });

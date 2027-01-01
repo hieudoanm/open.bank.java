@@ -30,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://hieudoanm.github.io/open.bank.java/sitemap.xml
+Sitemap: https://hieudoanm.github.io/@open.bank.java/workspace/sitemap.xml

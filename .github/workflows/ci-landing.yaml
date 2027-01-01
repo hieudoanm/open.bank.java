@@ -67,13 +67,13 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
       - name: Typecheck
-        run: pnpm --filter @open.bank.java/landing typecheck
+        run: pnpm --filter @@open.bank.java/workspace/landing typecheck
       - name: Lint
-        run: pnpm --filter @open.bank.java/landing lint
+        run: pnpm --filter @@open.bank.java/workspace/landing lint
       - name: Test
-        run: pnpm --filter @open.bank.java/landing test:coverage
+        run: pnpm --filter @@open.bank.java/workspace/landing test:coverage
       - name: Build
-        run: pnpm --filter @open.bank.java/landing build
+        run: pnpm --filter @@open.bank.java/workspace/landing build
       - name: Upload Pages artifact
         if:
           github.ref == 'refs/heads/master' && steps.changes.outputs.changed ==
